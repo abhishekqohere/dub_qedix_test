@@ -33,7 +33,6 @@ export const DELETE = withSession(async ({ searchParams, session }) => {
   const response = await prisma.token.delete({
     where: {
       id,
-      userId: session.user.id,
     },
   });
   return NextResponse.json(response);

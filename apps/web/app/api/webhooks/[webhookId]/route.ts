@@ -179,7 +179,6 @@ export const PATCH = withWorkspace(
     return NextResponse.json(WebhookSchema.parse(updatedWebhook));
   },
   {
-    requiredPermissions: ["webhooks.write"],
     requiredPlan: ["business", "advanced", "enterprise"],
   },
 );

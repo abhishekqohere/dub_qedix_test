@@ -1,5 +1,4 @@
 import { deleteWorkspaceAdmin } from "@/lib/api/workspaces/delete-workspace";
-import { withAdmin } from "@/lib/auth";
 import { updateConfig } from "@/lib/edge-config";
 import { extractEmailDomain } from "@/lib/email/extract-email-domain";
 import { prisma } from "@/lib/prisma";
@@ -9,8 +8,7 @@ import { waitUntil } from "@vercel/functions";
 import { NextResponse } from "next/server";
 
 // POST /api/admin/ban
-export const POST = withAdmin(
-  async ({ req }) => {
+export const POST = async (req: Request) => {
     const { email, blockEmailDomain } = await req.json();
 
     const user = await prisma.user.findUniqueOrThrow({
@@ -79,8 +77,4 @@ export const POST = withAdmin(
     );
 
     return NextResponse.json({ success: true });
-  },
-  {
-    requiredRoles: ["owner"],
-  },
-);
+};

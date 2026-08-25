@@ -1,11 +1,10 @@
-import { withSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { DEFAULT_REDIRECTS, RESERVED_SLUGS } from "@dub/utils";
 import { NextResponse } from "next/server";
 
 // GET /api/misc/check-workspace-slug – check if a workspace slug is available
-export const GET = withSession(async ({ searchParams }) => {
-  const { slug } = searchParams;
+export const GET = async (req: Request) => {
+  const slug = new URL(req.url).searchParams.get("slug");
 
   if (!slug) {
     return NextResponse.json(
@@ -30,4 +29,4 @@ export const GET = withSession(async ({ searchParams }) => {
   } else {
     return NextResponse.json(0);
   }
-});
+};

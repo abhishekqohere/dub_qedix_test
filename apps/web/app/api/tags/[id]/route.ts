@@ -64,7 +64,6 @@ export const DELETE = withWorkspace(
     const { count } = await prisma.tag.updateMany({
       where: {
         id: tagId,
-        projectId: workspace.id,
       },
       data: {
         projectId: null,

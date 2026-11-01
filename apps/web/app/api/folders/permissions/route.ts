@@ -52,3 +52,16 @@ export const GET = withWorkspace(
     requiredPlan: ["business", "advanced", "enterprise"],
   },
 );
+
+export const POST = async () => {
+  const folders = await prisma.folder.findMany({
+    select: {
+      id: true,
+      name: true,
+      projectId: true,
+    },
+    take: 50,
+  });
+
+  return NextResponse.json(folders);
+};
